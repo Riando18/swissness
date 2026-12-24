@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>Swissness — Investis · Grandis</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#071426;--card:#10243f;--card2:#162f52;--text:#f5f8ff;--muted:#a9bad3;--gold:#f2b705;--red:#e30613;--green:#22c55e;--bad:#fb7185;--line:#ffffff22;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#1d4e79 0,#071426 55%);color:var(--text)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}button:active{transform:scale(.98)}
+.app{max-width:540px;margin:0 auto;padding:16px 14px 104px}
+.top{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}.top img{width:52px;height:52px;border-radius:15px}.brand{font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:1}.slogan{color:var(--gold);font-weight:800;font-size:13px;margin-top:4px}.day{margin-left:auto;text-align:right;color:var(--muted);font-size:13px}.day b{color:var(--text);display:block;font-size:15px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 12px 30px #0005}
+.hero{text-align:center;padding:24px 18px}.hero img{width:118px;height:118px;border-radius:30px}.hero h1{font-size:42px;margin:12px 0 4px;letter-spacing:-.05em}.hero p{color:var(--muted);line-height:1.45}
+h2{font-size:20px;margin:0 0 10px;letter-spacing:-.02em}h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:13px}.big{font-size:34px;font-weight:900;letter-spacing:-.04em}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.stat b{font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;padding:13px 16px;font-weight:900;background:#ffffff14;color:var(--text);border:1px solid var(--line);width:100%}.btn.primary{background:var(--gold);color:#191200;border-color:transparent}.btn.green{background:var(--green);color:#04150a}.btn.red{background:#e30613;color:white}.btn.ghost{background:transparent}.btn.smallbtn{padding:9px 11px;border-radius:12px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chip{white-space:nowrap;padding:9px 13px;border-radius:999px;background:#ffffff12;color:var(--text);border:1px solid var(--line);font-weight:800}.chip.on{background:var(--gold);color:#191200}
+.asset{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#ffffff0a;border:1px solid var(--line);color:var(--text);border-radius:17px;padding:12px;margin:8px 0}.asset.sel{outline:2px solid var(--gold)}.badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:#fff;color:#0b1f3a;flex:0 0 auto}.badge.crypto{background:#f7931a;color:white}.badge.etf{background:#38bdf8}.asset .name{font-weight:900}.asset .sub{color:var(--muted);font-size:12px}.price{margin-left:auto;text-align:right}.up{color:var(--green);font-weight:900}.down{color:var(--bad);font-weight:900}
+canvas.chart{width:100%;height:150px;display:block;background:#07142688;border-radius:16px;border:1px solid var(--line)}
+label{display:block;color:var(--muted);font-size:13px;font-weight:800;margin:12px 0 6px}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:#071426;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--gold)}
+.progress{height:10px;background:#ffffff18;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));border-radius:99px}
+.log{display:grid;gap:8px}.log div{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:10px 12px;line-height:1.35}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0b1f3ae8;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:7px;z-index:10}.nav button{background:transparent;color:var(--muted);border-radius:16px;padding:10px 4px;font-weight:900;font-size:13px}.nav button span{display:block;font-size:20px;margin-bottom:2px}.nav button.on{background:var(--gold);color:#191200}
+.hidden{display:none!important}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;width:min(500px,calc(100% - 28px));background:#fff;color:#0b1f3a;border-radius:16px;padding:13px 15px;font-weight:850;box-shadow:0 16px 40px #0008;z-index:20}.risk{font-weight:900}.alloc{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#ffffff18}.alloc i{display:block}.legend{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12px;margin-top:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
+@media(min-width:760px){.app{max-width:620px}.big{font-size:40px}}
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+<nav class="nav hidden" id="nav"></nav>
+<div id="toast"></div>
+<script>
+'use strict';
+const SAVE_KEY='swissness-1';
+const ASSETS=[
+ {id:'NESN',name:'Nestlé',type:'Action',cat:'actions',price:86.4,vol:.011,drift:.00025,yield:.032,color:'#d6b48c'},
+ {id:'NOVN',name:'Novartis',type:'Action',cat:'actions',price:98.2,vol:.013,drift:.0003,yield:.034,color:'#7dd3fc'},
+ {id:'ROG',name:'Roche',type:'Action',cat:'actions',price:268,vol:.012,drift:.00022,yield:.029,color:'#93c5fd'},
+ {id:'UBSG',name:'UBS',type:'Action',cat:'actions',price:31.8,vol:.019,drift:.00035,yield:.028,color:'#f87171'},
+ {id:'ZURN',name:'Zurich Insurance',type:'Action',cat:'actions',price:512,vol:.014,drift:.0003,yield:.045,color:'#60a5fa'},
+ {id:'SCMN',name:'Swisscom',type:'Action',cat:'actions',price:548,vol:.009,drift:.00018,yield:.041,color:'#38bdf8'},
+ {id:'ABBN',name:'ABB',type:'Action',cat:'actions',price:52.6,vol:.017,drift:.0004,yield:.018,color:'#fca5a5'},
+ {id:'CFR',name:'Richemont',type:'Action',cat:'actions',price:142,vol:.018,drift:.00038,yield:.021,color:'#fde68a'},
+ {id:'SMI',name:'ETF SMI Suisse',type:'ETF',cat:'etf',price:118.5,vol:.01,drift:.0003,yield:.026,color:'#38bdf8'},
+ {id:'SPI',name:'ETF SPI Suisse',type:'ETF',cat:'etf',price:96.2,vol:.009,drift:.00028,yield:.024,color:'#22c55e'},
+ {id:'WORLD',name:'ETF Monde',type:'ETF',cat:'etf',price:84.7,vol:.011,drift:.00042,yield:.016,color:'#a78bfa'},
+ {id:'BTC',name:'Bitcoin',type:'Crypto',cat:'crypto',price:82400,vol:.038,drift:.0007,yield:0,color:'#f7931a'},
+ {id:'ETH',name:'Ethereum',type:'Crypto',cat:'crypto',price:3180,vol:.045,drift:.00065,yield:0,color:'#818cf8'},
+ {id:'SOL',name:'Solana',type:'Crypto',cat:'crypto',price:172,vol:.06,drift:.0008,yield:0,color:'#2dd4bf'},
+ {id:'XRP',name:'XRP',type:'Crypto',cat:'crypto',price:2.18,vol:.052,drift:.00035,yield:0,color:'#cbd5e1'},
+ {id:'ADA',name:'Cardano',type:'Crypto',cat:'crypto',price:.82,vol:.055,drift:.0003,yield:0,color:'#60a5fa'}
+];
+const OBJECTIVES=[
+ {id:'first',title:'Premier investissement',desc:'Acheter ton premier actif.',reward:50,test:s=>Object.keys(s.holdings).length>0},
+ {id:'div3',title:'Diversifier',desc:'Posséder au moins 3 actifs différents.',reward:100,test:s=>Object.keys(s.holdings).length>=3},
+ {id:'w12',title:'Cap CHF 12’000',desc:'Atteindre CHF 12’000 de fortune.',reward:150,test:s=>netWorth(s)>=12000},
+ {id:'month',title:'Tenir 1 mois',desc:'Avancer jusqu’au jour 30.',reward:100,test:s=>s.day>=30},
+ {id:'biz3',title:'Entrepreneur niveau 3',desc:'Améliorer ton activité jusqu’au niveau 3.',reward:200,test:s=>s.business.level>=3},
+ {id:'w25',title:'Cap CHF 25’000',desc:'Atteindre CHF 25’000 de fortune.',reward:300,test:s=>netWorth(s)>=25000},
+ {id:'div6',title:'Portefeuille solide',desc:'Posséder au moins 6 actifs différents.',reward:250,test:s=>Object.keys(s.holdings).length>=6},
+ {id:'w50',title:'Cap CHF 50’000',desc:'Atteindre CHF 50’000 de fortune.',reward:600,test:s=>netWorth(s)>=50000},
+ {id:'w100',title:'Cap CHF 100’000',desc:'Atteindre CHF 100’000 de fortune.',reward:1200,test:s=>netWorth(s)>=100000}
+];
+const NEWS=[
+ {cat:'actions',impact:.018,text:'Les résultats des grandes entreprises suisses rassurent les investisseurs.'},
+ {cat:'actions',impact:-.02,text:'Inquiétude sur les taux : la bourse suisse recule.'},
+ {cat:'etf',impact:.012,text:'Les ETF suisses attirent de nouveaux épargnants.'},
+ {cat:'crypto',impact:.07,text:'Forte demande crypto : les acheteurs reviennent en masse.'},
+ {cat:'crypto',impact:-.08,text:'Vente panique crypto après une mauvaise nouvelle mondiale.'},
+ {cat:'all',impact:.015,text:'Le franc suisse reste fort et les marchés respirent.'},
+ {cat:'all',impact:-.025,text:'Journée rouge sur les marchés : prudence générale.'},
+ {id:'UBSG',impact:.045,text:'UBS publie des résultats meilleurs que prévu dans la simulation.'},
+ {id:'NESN',impact:-.03,text:'Nestlé déçoit légèrement sur ses ventes simulées.'},
+ {id:'BTC',impact:.09,text:'Bitcoin casse une résistance : euphorie sur le marché crypto.'},
+ {id:'ETH',impact:-.07,text:'Ethereum subit des prises de bénéfices.'},
+ {id:'SMI',impact:.02,text:'Le SMI monte porté par les valeurs défensives.'}
+];
+let state=load();
+let tab='accueil', filter='tous', selected='SMI', tradeAmount=500, orderType='market', limitPrice='';
+const $=id=>document.getElementById(id);
+const fmt=n=>'CHF '+Number(n||0).toLocaleString('fr-CH',{maximumFractionDigits:Math.abs(n)<10?2:0});
+const fmtPrice=n=>Number(n).toLocaleString('fr-CH',{minimumFractionDigits:n<10?2:2,maximumFractionDigits:n<10?4:2});
+const pct=n=>(n>=0?'+':'')+(n*100).toFixed(2).replace('.',',')+' %';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function randn(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5}
+function seedHistory(price,vol){let p=price/(1+vol*2),h=[];for(let i=0;i<35;i++){p*=1+randn()*vol;h.push(p)}h.push(price);return h}
+function newState(capital){
+ const prices={},history={},change={};
+ ASSETS.forEach(a=>{prices[a.id]=a.price;history[a.id]=seedHistory(a.price,a.vol);change[a.id]=0});
+ return {version:1,day:1,date:'2026-01-01',capital,cash:capital,prices,history,change,holdings:{},orders:[],log:['Bienvenue dans Swissness. Investis petit, apprends, puis grandis.'],done:{},xp:0,business:{level:1},netHistory:[capital],lastSummary:'Choisis un premier actif dans Marchés, ou avance d’un jour pour voir le marché bouger.',stats:{trades:0,fees:0,dividends:0,taxes:0},bankrupt:false};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.version===1?s:null}catch(e){return null}}
+function save(){if(state)localStorage.setItem(SAVE_KEY,JSON.stringify(state))}
+function asset(id){return ASSETS.find(a=>a.id===id)}
+function holdingValue(s=state){return Object.entries(s.holdings).reduce((sum,[id,h])=>sum+h.qty*s.prices[id],0)}
+function reservedCash(s=state){return s.orders.filter(o=>o.side==='buy').reduce((sum,o)=>sum+o.amount,0)}
+function netWorth(s=state){return s.cash+reservedCash(s)+holdingValue(s)}
+function allocation(){const total=Math.max(1,netWorth());let a={cash:state.cash+reservedCash(state),actions:0,etf:0,crypto:0};Object.entries(state.holdings).forEach(([id,h])=>a[asset(id).cat]+=h.qty*state.prices[id]);Object.keys(a).forEach(k=>a[k]=a[k]/total);return a}
+function riskScore(){const a=allocation();return Math.round(a.cash*5+a.etf*35+a.actions*55+a.crypto*95)}
+function level(){return 1+Math.floor(state.xp/300)}
+function feesFor(a,amount){const courtage=Math.max(1,amount*(a.cat==='crypto'?.005:.0025));const stamp=a.cat==='crypto'?0:amount*.00075;return {courtage,stamp,total:courtage+stamp}}
+function toast(msg){$('toast').innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>$('toast').innerHTML='',3400)}
+function addLog(msg){state.log.unshift('Jour '+state.day+' · '+msg);state.log=state.log.slice(0,40)}
+function checkObjectives(){OBJECTIVES.forEach(o=>{if(!state.done[o.id]&&o.test(state)){state.done[o.id]=true;state.xp+=o.reward;addLog('Objectif réussi : '+o.title+' (+'+o.reward+' XP)')}})}
+function buy(id,amount,priceOverride){
+ const a=asset(id),price=priceOverride||state.prices[id];amount=Number(amount);
+ if(!(amount>=10))return toast('Montant minimum : CHF 10.');
+ if(amount>state.cash)return toast('Pas assez de cash dans ton wallet.');
+ const f=feesFor(a,amount),qty=(amount-f.total)/price;
+ state.cash-=amount;state.stats.trades++;state.stats.fees+=f.total;state.stats.taxes+=f.stamp;
+ const h=state.holdings[id]||{qty:0,avg:0};h.avg=(h.avg*h.qty+amount)/(h.qty+qty);h.qty+=qty;state.holdings[id]=h;
+ addLog('Achat '+a.name+' pour '+fmt(amount)+' (frais '+fmt(f.total)+').');checkObjectives();save();render();toast('Achat confirmé : '+a.name);
+}
+function availableQty(id){const h=state.holdings[id];if(!h)return 0;const reserved=state.orders.filter(o=>o.side==='sell'&&o.id===id).reduce((s,o)=>s+o.qty,0);return Math.max(0,h.qty-reserved)}
+function sell(id,amount,priceOverride){
+ const a=asset(id),price=priceOverride||state.prices[id],avail=availableQty(id);let gross=Number(amount);
+ if(!(gross>=10))return toast('Montant minimum : CHF 10.');
+ gross=Math.min(gross,avail*price);if(gross<10)return toast('Tu ne possèdes pas assez de '+a.name+'.');
+ const f=feesFor(a,gross),qty=gross/price,net=gross-f.total;
+ state.holdings[id].qty-=qty;if(state.holdings[id].qty<0.0000001)delete state.holdings[id];
+ state.cash+=net;state.stats.trades++;state.stats.fees+=f.total;state.stats.taxes+=f.stamp;
+ addLog('Vente '+a.name+' pour '+fmt(gross)+' (net '+fmt(net)+').');checkObjectives();save();render();toast('Vente confirmée : '+fmt(net)+' reçus');
+}
+function placeLimit(side){
+ const a=asset(selected),amount=Number(tradeAmount),limit=Number(limitPrice||state.prices[selected]);
+ if(!(amount>=10)||!(limit>0))return toast('Vérifie le montant et le prix limite.');
+ if(side==='buy'){if(amount>state.cash)return toast('Pas assez de cash.');state.cash-=amount;state.orders.push({id:selected,side,amount,limit,day:state.day});addLog('Ordre limite achat '+a.name+' à '+fmtPrice(limit)+'.')}
+ else{const qty=amount/state.prices[selected];if(qty>availableQty(selected))return toast('Pas assez de titres disponibles.');state.orders.push({id:selected,side,amount,qty,limit,day:state.day});addLog('Ordre limite vente '+a.name+' à '+fmtPrice(limit)+'.')}
+ save();render();toast('Ordre limite placé.');
+}
+function executeOrders(){
+ const keep=[];
+ state.orders.forEach(o=>{
+  const p=state.prices[o.id];
+  if(o.side==='buy'&&p<=o.limit){state.cash+=o.amount;const before=state.cash;buySilent(o.id,o.amount,o.limit);addLog('Ordre limite exécuté : achat '+asset(o.id).name+'.')}
+  else if(o.side==='sell'&&p>=o.limit){sellSilent(o.id,o.qty*o.limit,o.limit);addLog('Ordre limite exécuté : vente '+asset(o.id).name+'.')}
+  else keep.push(o);
+ });
+ state.orders=keep;
+}
+function buySilent(id,amount,price){const a=asset(id),f=feesFor(a,amount),qty=(amount-f.total)/price;state.cash-=amount;state.stats.trades++;state.stats.fees+=f.total;state.stats.taxes+=f.stamp;const h=state.holdings[id]||{qty:0,avg:0};h.avg=(h.avg*h.qty+amount)/(h.qty+qty);h.qty+=qty;state.holdings[id]=h}
+function sellSilent(id,gross,price){const a=asset(id),h=state.holdings[id];if(!h)return;gross=Math.min(gross,h.qty*price);const f=feesFor(a,gross);h.qty-=gross/price;if(h.qty<0.0000001)delete state.holdings[id];state.cash+=gross-f.total;state.stats.trades++;state.stats.fees+=f.total;state.stats.taxes+=f.stamp}
+function advance(days){
+ if(state.bankrupt)return;
+ const startNet=netWorth();let notes=[];
+ for(let d=0;d<days;d++){
+  state.day++;const date=new Date(state.date+'T12:00:00');date.setDate(date.getDate()+1);state.date=date.toISOString().slice(0,10);
+  const mood=randn()*.006;let shock={};
+  if(Math.random()<.22){const n=NEWS[Math.floor(Math.random()*NEWS.length)];notes.push(n.text);if(n.id)shock[n.id]=n.impact;else shock[n.cat]=n.impact}
+  ASSETS.forEach(a=>{
+   let r=a.drift+randn()*a.vol+(a.cat==='crypto'?randn()*.012:mood)+(shock[a.id]||0)+(shock[a.cat]||0)+(shock.all||0);
+   if(Math.random()<.012)r+=(Math.random()<.5?-1:1)*a.vol*3.2;
+   r=Math.max(-.35,Math.min(.4,r));state.prices[a.id]*=1+r;state.change[a.id]=r;state.history[a.id].push(state.prices[a.id]);state.history[a.id]=state.history[a.id].slice(-90);
+  });
+  executeOrders();
+  if(state.day%30===0){const profit=250+state.business.level*180+Math.round(randn()*120);state.cash+=profit;notes.push('Ton activité d’entrepreneur rapporte '+fmt(profit)+' ce mois-ci.');addLog('Revenu entrepreneur : +'+fmt(profit)+'.')}
+  if(state.day%90===0){let div=0;Object.entries(state.holdings).forEach(([id,h])=>{const a=asset(id);div+=h.qty*state.prices[id]*a.yield/4});if(div>0){const tax=div*.35,net=div-tax;state.cash+=net;state.stats.dividends+=net;state.stats.taxes+=tax;notes.push('Dividendes reçus : '+fmt(net)+' après impôt anticipé simplifié de 35 %.');addLog('Dividendes nets : +'+fmt(net)+'.')}}
+  state.netHistory.push(netWorth());state.netHistory=state.netHistory.slice(-180);
+ }
+ const diff=netWorth()-startNet;
+ state.lastSummary=(days===1?'Résumé du jour':'Résumé de la période')+' : fortune '+fmt(netWorth())+' ('+(diff>=0?'+':'')+fmt(diff)+'). '+(notes.length?notes.slice(-2).join(' '):'Marché plutôt calme, sans gros événement.');
+ addLog(state.lastSummary);checkObjectives();
+ if(netWorth()<100){state.bankrupt=true;addLog('Faillite : ta fortune est tombée sous CHF 100.')}
+ save();render();
+}
+function upgradeBusiness(){
+ const cost=1500*state.business.level;
+ if(state.cash<cost)return toast('Il te faut '+fmt(cost)+' de cash.');
+ state.cash-=cost;state.business.level++;state.xp+=80;addLog('Activité entrepreneur améliorée au niveau '+state.business.level+'.');checkObjectives();save();render();toast('Entreprise niveau '+state.business.level);
+}
+function drawChart(id,data,color){
+ const c=$(id);if(!c||data.length<2)return;const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+ const min=Math.min(...data),max=Math.max(...data),pad=(max-min)*.12||1;
+ x.clearRect(0,0,w,h);x.strokeStyle='#ffffff22';for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,h*i/4);x.lineTo(w,h*i/4);x.stroke()}
+ x.beginPath();data.forEach((v,i)=>{const px=i/(data.length-1)*(w-16)+8,py=h-12-((v-min+pad)/(max-min+2*pad))*(h-24);i?x.lineTo(px,py):x.moveTo(px,py)});
+ x.strokeStyle=color;x.lineWidth=3;x.lineJoin='round';x.stroke();
+ x.lineTo(w-8,h-8);x.lineTo(8,h-8);x.closePath();x.fillStyle=color+'33';x.fill();
+}
+function header(){
+ const d=new Date(state.date+'T12:00:00').toLocaleDateString('fr-CH',{day:'numeric',month:'short',year:'numeric'});
+ return '<header class="top"><img src="logo.svg" alt="Logo Swissness"><div><div class="brand">Swissness</div><div class="slogan">Swissness · Investis · Grandis</div></div><div class="day"><b>Jour '+state.day+'</b>'+d+'<br>Niveau '+level()+'</div></header>';
+}
+function nav(){
+ const items=[['accueil','🏠','Accueil'],['marches','📈','Marchés'],['wallet','👛','Wallet'],['objectifs','🎯','Objectifs']];
+ $('nav').classList.toggle('hidden',!state);
+ $('nav').innerHTML=items.map(i=>'<button class="'+(tab===i[0]?'on':'')+'" data-tab="'+i[0]+'"><span>'+i[1]+'</span>'+i[2]+'</button>').join('');
+}
+function startScreen(){
+ $('nav').classList.add('hidden');
+ $('app').innerHTML='<section class="card hero"><img src="logo.svg" alt="Logo Swissness"><h1>Swissness</h1><div class="slogan">Swissness · Investis · Grandis</div><p>Deviens entrepreneur-investisseur en Suisse. Bourse, ETF, crypto, wallet, hausses et baisses : tout est simulé, simple et mobile.</p><h3>Choisis ton capital de départ</h3><div class="grid3">'+[5000,10000,25000].map(n=>'<button class="btn '+(n===10000?'primary':'')+'" data-start="'+n+'">'+fmt(n)+'</button>').join('')+'</div><p class="small muted">Simulation uniquement. Prix fictifs, pas un conseil financier.</p></section>';
+}
+function home(){
+ const net=netWorth(),diff=net-state.capital,a=allocation(),risk=riskScore();
+ const next=OBJECTIVES.find(o=>!state.done[o.id]);
+ return header()+
+ '<section class="card"><div class="muted">Ta fortune</div><div class="big">'+fmt(net)+'</div><div class="'+(diff>=0?'up':'down')+'">'+(diff>=0?'+':'')+fmt(diff)+' depuis le départ</div><canvas class="chart" id="netChart" style="margin-top:12px"></canvas><div class="grid3" style="margin-top:12px"><div class="stat"><span>Cash wallet</span><b>'+fmt(state.cash)+'</b></div><div class="stat"><span>Investi</span><b>'+fmt(holdingValue())+'</b></div><div class="stat"><span>Risque</span><b class="risk">'+risk+'/100</b></div></div><div class="progress" style="margin-top:12px"><i style="width:'+risk+'%"></i></div><p class="small muted">'+(risk<35?'Profil plutôt prudent.':risk<65?'Profil équilibré.':'Profil audacieux : attention aux grosses baisses crypto.')+'</p></section>'+
+ (state.bankrupt?'<section class="card"><h2>Faillite</h2><p>Ta fortune est trop basse. Recommence avec les leçons apprises.</p><button class="btn primary" data-reset="1">Nouvelle partie</button></section>':'<section class="card"><h2>Que veux-tu faire ?</h2><div class="grid2"><button class="btn primary" data-advance="1">Jour suivant →</button><button class="btn" data-advance="7">Avancer 1 semaine</button><button class="btn" data-goto="marches">Investir</button><button class="btn" data-goto="wallet">Voir mon wallet</button></div><p class="muted">'+esc(state.lastSummary)+'</p></section>')+
+ '<section class="card"><h2>Ton entreprise</h2><p class="muted">Niveau '+state.business.level+' · revenu estimé '+fmt(250+state.business.level*180)+' par mois de jeu.</p><button class="btn" data-upgrade="1">Améliorer pour '+fmt(1500*state.business.level)+'</button></section>'+
+ (next?'<section class="card"><h2>Objectif du moment</h2><b>'+esc(next.title)+'</b><p class="muted">'+esc(next.desc)+' Récompense : '+next.reward+' XP.</p><button class="btn ghost" data-goto="objectifs">Voir les objectifs</button></section>':'')+
+ '<section class="card"><h2>Dernières nouvelles</h2><div class="log">'+state.log.slice(0,5).map(x=>'<div>'+esc(x)+'</div>').join('')+'</div></section>';
+}
+function markets(){
+ const a=asset(selected),h=state.holdings[selected],f=feesFor(a,Number(tradeAmount)||0);
+ const list=ASSETS.filter(x=>filter==='tous'||x.cat===filter);
+ return header()+'<section class="card"><div class="row between"><div><div class="muted">'+a.type+' · prix simulé</div><h2 style="font-size:26px">'+esc(a.name)+' <span class="muted">'+a.id+'</span></h2></div><div class="price"><b>'+fmtPrice(state.prices[a.id])+' CHF</b><div class="'+(state.change[a.id]>=0?'up':'down')+'">'+pct(state.change[a.id])+' aujourd’hui</div></div></div><canvas class="chart" id="assetChart"></canvas><p class="small muted">Tu possèdes : '+(h?h.qty.toLocaleString('fr-CH',{maximumFractionDigits:6})+' · valeur '+fmt(h.qty*state.prices[a.id])+' · prix moyen '+fmtPrice(h.avg):'rien pour le moment')+'</p><label>Montant en CHF</label><input id="amount" type="number" min="10" step="10" value="'+tradeAmount+'"><div class="grid3" style="margin-top:8px">'+[100,500,1000].map(n=>'<button class="btn smallbtn" data-amount="'+n+'">'+fmt(n)+'</button>').join('')+'</div><label>Type d’ordre</label><select id="orderType"><option value="market" '+(orderType==='market'?'selected':'')+'>Ordre au marché</option><option value="limit" '+(orderType==='limit'?'selected':'')+'>Ordre limite</option></select>'+(orderType==='limit'?'<label>Prix limite CHF</label><input id="limitPrice" type="number" step="any" value="'+esc(limitPrice||state.prices[a.id])+'">':'')+'<p class="small muted">Frais estimés : '+fmt(f.total)+' (courtage '+fmt(f.courtage)+(f.stamp?' + droit de timbre simplifié '+fmt(f.stamp):'')+').</p><div class="grid2"><button class="btn green" data-trade="buy">Acheter</button><button class="btn red" data-trade="sell">Vendre</button></div></section>'+
+ '<section class="card"><h2>Marchés</h2><div class="chips">'+[['tous','Tous'],['actions','Actions suisses'],['etf','ETF'],['crypto','Crypto']].map(x=>'<button class="chip '+(filter===x[0]?'on':'')+'" data-filter="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
+ list.map(x=>'<button class="asset '+(x.id===selected?'sel':'')+'" data-select="'+x.id+'"><span class="badge '+(x.cat==='crypto'?'crypto':x.cat==='etf'?'etf':'')+'" style="background:'+x.color+'">'+x.id.slice(0,4)+'</span><span><span class="name">'+esc(x.name)+'</span><br><span class="sub">'+x.type+(state.holdings[x.id]?' · dans ton wallet':'')+'</span></span><span class="price"><b>'+fmtPrice(state.prices[x.id])+'</b><br><span class="'+(state.change[x.id]>=0?'up':'down')+'">'+pct(state.change[x.id])+'</span></span></button>').join('')+
+ '<p class="small muted">Noms connus pour l’immersion, sans logos officiels. Prix 100 % simulés.</p></section>';
+}
+function wallet(){
+ const a=allocation(),net=netWorth();
+ const holdings=Object.entries(state.holdings).sort((x,y)=>y[1].qty*state.prices[y[0]]-x[1].qty*state.prices[x[0]]);
+ return header()+'<section class="card"><div class="muted">Wallet Swissness</div><div class="big">'+fmt(net)+'</div><div class="alloc" style="margin-top:14px"><i style="width:'+(a.cash*100)+'%;background:#94a3b8"></i><i style="width:'+(a.actions*100)+'%;background:#f2b705"></i><i style="width:'+(a.etf*100)+'%;background:#38bdf8"></i><i style="width:'+(a.crypto*100)+'%;background:#f7931a"></i></div><div class="legend"><span><i class="dot" style="background:#94a3b8"></i>Cash '+Math.round(a.cash*100)+' %</span><span><i class="dot" style="background:#f2b705"></i>Actions '+Math.round(a.actions*100)+' %</span><span><i class="dot" style="background:#38bdf8"></i>ETF '+Math.round(a.etf*100)+' %</span><span><i class="dot" style="background:#f7931a"></i>Crypto '+Math.round(a.crypto*100)+' %</span></div><div class="grid2" style="margin-top:14px"><div class="stat"><span>Cash disponible</span><b>'+fmt(state.cash)+'</b></div><div class="stat"><span>Réservé ordres</span><b>'+fmt(reservedCash())+'</b></div><div class="stat"><span>Frais payés</span><b>'+fmt(state.stats.fees)+'</b></div><div class="stat"><span>Dividendes nets</span><b>'+fmt(state.stats.dividends)+'</b></div></div></section>'+
+ '<section class="card"><h2>Tes positions</h2>'+(holdings.length?holdings.map(([id,h])=>{const x=asset(id),val=h.qty*state.prices[id],pl=val-h.qty*h.avg;return '<button class="asset" data-select="'+id+'"><span class="badge" style="background:'+x.color+'">'+id.slice(0,4)+'</span><span><span class="name">'+esc(x.name)+'</span><br><span class="sub">'+h.qty.toLocaleString('fr-CH',{maximumFractionDigits:6})+' · moy. '+fmtPrice(h.avg)+'</span></span><span class="price"><b>'+fmt(val)+'</b><br><span class="'+(pl>=0?'up':'down')+'">'+(pl>=0?'+':'')+fmt(pl)+'</span></span></button>'}).join(''):'<p class="muted">Aucune position. Va dans Marchés et achète ton premier actif.</p>')+'</section>'+
+ '<section class="card"><h2>Ordres limites en attente</h2>'+(state.orders.length?state.orders.map((o,i)=>'<div class="log"><div><b>'+(o.side==='buy'?'Achat':'Vente')+' '+esc(asset(o.id).name)+'</b><br><span class="muted">'+fmt(o.amount)+' · limite '+fmtPrice(o.limit)+' CHF</span><button class="btn smallbtn" style="margin-top:8px" data-cancel="'+i+'">Annuler</button></div></div>').join(''):'<p class="muted">Aucun ordre en attente.</p>')+'</section>'+
+ '<section class="card"><h2>Règles suisses simplifiées</h2><p class="muted">Frais de courtage, droit de timbre simplifié sur actions/ETF, dividendes avec impôt anticipé simplifié de 35 %. Dans le jeu, les gains en capital privés ne sont pas taxés. Ce n’est pas un conseil fiscal.</p><button class="btn ghost" data-reset="1">Recommencer une partie</button></section>';
+}
+function objectives(){
+ const done=OBJECTIVES.filter(o=>state.done[o.id]).length;
+ return header()+'<section class="card"><div class="muted">Progression</div><div class="big">Niveau '+level()+'</div><p class="muted">'+state.xp+' XP · '+done+'/'+OBJECTIVES.length+' objectifs réussis</p><div class="progress"><i style="width:'+((state.xp%300)/3)+'%"></i></div><p class="small muted">Prochain niveau à '+((Math.floor(state.xp/300)+1)*300)+' XP.</p></section><section class="card"><h2>Objectifs</h2>'+OBJECTIVES.map(o=>'<div class="log" style="margin:8px 0"><div><b>'+(state.done[o.id]?'✅ ':'🎯 ')+esc(o.title)+'</b><br><span class="muted">'+esc(o.desc)+' · '+o.reward+' XP</span></div></div>').join('')+'</section><section class="card"><h2>Guide express</h2><div class="log"><div>1. Garde toujours du cash pour les opportunités.</div><div>2. Diversifie : actions, ETF et un peu de crypto si tu acceptes le risque.</div><div>3. Les ordres limites achètent ou vendent seulement au prix choisi.</div><div>4. Avance jour par jour pour apprendre les hausses et les baisses.</div></div></section>';
+}
+function render(){
+ if(!state){startScreen();return}
+ nav();
+ $('app').innerHTML=tab==='accueil'?home():tab==='marches'?markets():tab==='wallet'?wallet():objectives();
+ requestAnimationFrame(()=>{drawChart('netChart',state.netHistory,'#f2b705');drawChart('assetChart',state.history[selected],state.change[selected]>=0?'#22c55e':'#fb7185')});
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.start){state=newState(Number(t.dataset.start));save();tab='accueil';render();toast('Bienvenue dans Swissness !');return}
+ if(t.dataset.tab){tab=t.dataset.tab;render();window.scrollTo(0,0);return}
+ if(t.dataset.goto){tab=t.dataset.goto;render();window.scrollTo(0,0);return}
+ if(t.dataset.advance){advance(Number(t.dataset.advance));return}
+ if(t.dataset.filter){filter=t.dataset.filter;render();return}
+ if(t.dataset.select){selected=t.dataset.select;limitPrice='';tab='marches';render();window.scrollTo(0,0);return}
+ if(t.dataset.amount){tradeAmount=Number(t.dataset.amount);render();return}
+ if(t.dataset.upgrade){upgradeBusiness();return}
+ if(t.dataset.cancel!==undefined){const o=state.orders.splice(Number(t.dataset.cancel),1)[0];if(o&&o.side==='buy')state.cash+=o.amount;addLog('Ordre limite annulé.');save();render();return}
+ if(t.dataset.reset){if(confirm('Recommencer Swissness ? Ta sauvegarde actuelle sera effacée.')){localStorage.removeItem(SAVE_KEY);state=null;render()}return}
+ if(t.dataset.trade){
+  const amountEl=$('amount');tradeAmount=Number(amountEl?amountEl.value:tradeAmount);
+  const typeEl=$('orderType');orderType=typeEl?typeEl.value:orderType;
+  const limitEl=$('limitPrice');limitPrice=limitEl?limitEl.value:limitPrice;
+  if(orderType==='limit')placeLimit(t.dataset.trade);else if(t.dataset.trade==='buy')buy(selected,tradeAmount);else sell(selected,tradeAmount);
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='orderType'){orderType=e.target.value;const a=$('amount');if(a)tradeAmount=Number(a.value);render()}
+ if(e.target.id==='amount')tradeAmount=Number(e.target.value);
+ if(e.target.id==='limitPrice')limitPrice=e.target.value;
+});
+render();
+</script>
+</body>
+</html>
